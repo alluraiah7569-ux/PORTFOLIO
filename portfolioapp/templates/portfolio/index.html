@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alluraiah | Structural Engineering Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --ink: #202a2c;
+    --muted: #6d7776;
+    --paper: #f5f4ef;
+    --white: #ffffff;
+    --green: #304d46;
+    --green-light: #e6ede8;
+    --copper: #b17b55;
+    --line: #deded5;
+    --dark: #172522;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND ARCHITECTURE */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    linear-gradient(rgba(245,244,239,.89),rgba(245,244,239,.94)),
+    url("https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=85")
+    center/cover no-repeat;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: .12;
+    pointer-events: none;
+    background-image:
+    linear-gradient(90deg,transparent 49.8%,#b6b9ae 50%,transparent 50.2%),
+    linear-gradient(transparent 49.8%,#b6b9ae 50%,transparent 50.2%);
+    background-size: 90px 90px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 105px 0;
+    scroll-margin-top: 85px;
+}
+
+.section-tag {
+    color: var(--copper);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 49px);
+    line-height: 1.2;
+    font-weight: 600;
+    margin-bottom: 17px;
+}
+
+.section-intro {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 42px;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,244,239,.91);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(32,42,44,.09);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--copper);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: #535e5b;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--copper);
+}
+
+.nav-contact {
+    background: var(--green);
+    color: white !important;
+    padding: 11px 18px;
+    border-radius: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    color: var(--green);
+    cursor: pointer;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0 110px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-label {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid #d7e0d8;
+    padding: 9px 15px;
+    border-radius: 40px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 26px;
+}
+
+.hero-label span {
+    width: 7px;
+    height: 7px;
+    background: #8a9d73;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(58px, 8vw, 95px);
+    line-height: .99;
+    font-weight: 600;
+    letter-spacing: -3px;
+}
+
+.hero h1 em {
+    color: var(--green);
+    font-weight: 500;
+}
+
+.hero-subtitle {
+    color: var(--copper);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 22px 0;
+    text-transform: uppercase;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 16px;
+    margin-bottom: 29px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border: 1px solid var(--green);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    color: var(--green);
+}
+
+.btn-outline:hover {
+    background: var(--green-light);
+    transform: translateY(-3px);
+}
+
+/* HERO IDENTITY CARD */
+
+.identity-card {
+    background: var(--dark);
+    color: white;
+    padding: 35px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(24,42,35,.15);
+}
+
+.identity-card::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -100px;
+    top: -100px;
+}
+
+.card-number {
+    font-family: 'Playfair Display', serif;
+    color: #d6b18f;
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.identity-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.identity-detail {
+    padding: 13px 0;
+    border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.identity-detail small {
+    color: #aebbb4;
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.identity-detail p {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.hero-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 45px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ENGINEERING JOURNEY */
+
+.journey {
+    background: var(--dark);
+    color: white;
+}
+
+.journey .section-intro {
+    color: #aebbb4;
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.journey-card {
+    padding: 27px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(255,255,255,.035);
+    border-radius: 9px;
+    transition: .3s;
+}
+
+.journey-card:hover {
+    border-color: var(--copper);
+    transform: translateY(-5px);
+}
+
+.journey-date {
+    color: #d5ad89;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.journey-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 12px 0 8px;
+}
+
+.journey-card p {
+    font-size: 13px;
+    color: #b5c0ba;
+}
+
+.journey-place {
+    margin-top: 17px;
+    color: #d6b18f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ABOUT */
+
+.about-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.about-side {
+    background: var(--green);
+    color: white;
+    padding: 34px;
+    border-radius: 9px;
+    position: sticky;
+    top: 105px;
+}
+
+.about-side .big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    line-height: 1.2;
+    color: #d7b393;
+}
+
+.about-side h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 13px;
+}
+
+.about-side p {
+    color: #d8e0da;
+    font-size: 13px;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 19px;
+}
+
+.about-highlight {
+    background: #eaece5;
+    padding: 23px;
+    border-left: 3px solid var(--copper);
+    margin-top: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--green);
+}
+
+/* TECHNICAL SKILLS */
+
+.skills-section {
+    background: #eaece5;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 25px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid #e0e3dc;
+    border-radius: 9px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(30,50,40,.08);
+}
+
+.skill-index {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--copper);
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    margin: 8px 0 17px;
+    color: var(--green);
+}
+
+.skill-card ul {
+    list-style: none;
+}
+
+.skill-card li {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 8px 0;
+    border-top: 1px solid #e8e9e3;
+}
+
+.skill-card li::before {
+    content: "↗";
+    color: var(--copper);
+    margin-right: 9px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 35px;
+    padding: 38px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.experience-duration {
+    background: var(--green);
+    color: white;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    align-self: start;
+}
+
+.experience-duration strong {
+    font-family: 'Playfair Display', serif;
+    display: block;
+    font-size: 36px;
+}
+
+.experience-duration span {
+    font-size: 11px;
+    color: #d8e0da;
+}
+
+.experience-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.experience-content .project-type {
+    color: var(--copper);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 17px;
+}
+
+.experience-content p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.experience-list {
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.experience-list li {
+    margin-bottom: 8px;
+}
+
+/* PROJECTS AND CERTIFICATES */
+
+.gallery-section {
+    background: #eeeee8;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.gallery-card {
+    background: white;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    border-radius: 9px;
+    transition: .3s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.gallery-image {
+    height: 210px;
+    background:
+    linear-gradient(135deg,#304d46,#172522);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+    linear-gradient(90deg,transparent 49%,rgba(255,255,255,.13) 50%,transparent 51%),
+    linear-gradient(transparent 49%,rgba(255,255,255,.13) 50%,transparent 51%);
+    background-size: 35px 35px;
+}
+
+.gallery-image span {
+    z-index: 1;
+    font-family: 'Playfair Display',serif;
+    font-size: 42px;
+}
+
+.gallery-content {
+    padding: 22px;
+}
+
+.gallery-content small {
+    color: var(--copper);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.gallery-content h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 21px;
+    margin: 9px 0;
+}
+
+.gallery-content p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.gallery-link {
+    display: inline-block;
+    margin-top: 17px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green);
+}
+
+/* CERTIFICATES */
+
+.certificates {
+    background: var(--paper);
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--dark);
+    color: white;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contact-section .section-intro {
+    color: #b7c1bb;
+}
+
+.contact-info {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding: 18px 0;
+}
+
+.contact-info small {
+    color: #d5ad89;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.contact-info p {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.contact-panel {
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 30px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.04);
+}
+
+.contact-panel h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 28px;
+    margin-bottom: 13px;
+}
+
+.contact-panel p {
+    color: #b7c1bb;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111b19;
+    color: #aebbb4;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: #d5ad89;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content, .identity-card {
+    animation: fadeUp .9s ease both;
+}
+
+.identity-card {
+    animation-delay: .2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:900px) {
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    section {
+        padding: 75px 0;
+    }
+
+    .navbar {
+        min-height: 65px;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px 0 20px;
+        gap: 15px;
+    }
+
+    .navbar:focus-within .nav-links {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
+    .hero-layout,
+    .about-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 66px;
+    }
+
+    .identity-card {
+        padding: 26px;
+    }
+
+    .journey-grid,
+    .skills-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-side {
+        position: static;
+    }
+
+    .experience-card {
+        grid-template-columns: 1fr;
+        padding: 23px;
+    }
+
+    .experience-duration {
+        text-align: left;
+    }
+
+    .hero-footer {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">ALLURAIAH<span>.</span></a>
+
+        <label class="menu-toggle" for="nav-check">☰</label>
+        <input type="checkbox" id="nav-check" hidden>
+
+        <nav class="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#skills">EXPERTISE</a>
+            <a href="#experience">EXPERIENCE</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#certificates">CERTIFICATES</a>
+            <a href="#contact" class="nav-contact">CONTACT</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+<div class="container">
+
+    <div class="hero-layout">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span></span>
+                CIVIL ENGINEERING UNDERGRADUATE
+            </div>
+
+            <h1>Allu<br><em>Raiah.</em></h1>
+
+            <div class="hero-subtitle">
+                Building Ideas Into Structures.
+            </div>
+
+            <p class="hero-description">
+                An aspiring Structural Engineer from Hyderabad,
+                passionate about understanding structural behaviour,
+                exploring innovative engineering systems, and
+                transforming architectural visions into safe,
+                sustainable structures.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    EXPLORE MY WORK ↗
+                </a>
+                <a href="#about" class="btn btn-outline">
+                    DISCOVER MY JOURNEY
+                </a>
+            </div>
+
+        </div>
+
+        <div class="identity-card">
+
+            <div class="card-number">01.</div>
+
+            <h3>Engineering Identity</h3>
+
+            <div class="identity-detail">
+                <small>Name</small>
+                <p>Alluraiah</p>
+            </div>
+
+            <div class="identity-detail">
+                <small>Location</small>
+                <p>Hyderabad, Telangana, India</p>
+            </div>
+
+            <div class="identity-detail">
+                <small>Institution</small>
+                <p>Chaitanya Deemed to be University</p>
+            </div>
+
+            <div class="identity-detail">
+                <small>Academic Programme</small>
+                <p>B.Tech – Civil Engineering</p>
+            </div>
+
+            <div class="identity-detail">
+                <small>Core Interest</small>
+                <p>Structural Engineering & BIM</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-footer">
+        <span>STRUCTURAL ANALYSIS & DESIGN</span>
+        <span>BUILDING INFORMATION MODELING</span>
+        <span>ENGINEERING EXPLORATION</span>
+    </div>
+
+</div>
+</section>
+
+<!-- ENGINEERING JOURNEY -->
+
+<section class="journey" id="journey">
+<div class="container">
+
+    <div class="section-tag">Beyond the Classroom</div>
+
+    <h2 class="section-heading">
+        My Journey Towards<br>Engineering Excellence.
+    </h2>
+
+    <p class="section-intro">
+        Learning, connecting and exploring the evolving world
+        of civil engineering through academic and technical
+        experiences.
+    </p>
+
+    <div class="journey-grid">
+
+        <div class="journey-card">
+            <div class="journey-date">APRIL 2026</div>
+            <h3>Building Bharat Sampark</h3>
+            <p>
+                Participated in the Building Bharat Sampark
+                Innovation – Civil Engineering programme,
+                exploring engineering ideas and innovation.
+            </p>
+            <div class="journey-place">
+                IIT MADRAS · CHENNAI
+            </div>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-date">OCTOBER 2026</div>
+            <h3>Academic Exploration</h3>
+            <p>
+                Continued my engineering journey through
+                an academic visit and exposure to the
+                IIT ecosystem.
+            </p>
+            <div class="journey-place">
+                IIT (BHU) VARANASI
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="section-tag">A Little About Me</div>
+    <h2 class="section-heading">The Mind Behind<br>the Engineering.</h2>
+
+    <div class="about-layout">
+
+        <div class="about-side">
+            <div class="big-letter">A.</div>
+            <h3>Curiosity. Learning. Engineering.</h3>
+            <p>
+                Driven by a passion for structural systems
+                and a vision to contribute to the built
+                environment through engineering.
+            </p>
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                I am a passionate Civil Engineering undergraduate
+                with a strong interest in Structural Engineering,
+                Structural Analysis & Design, and Building
+                Information Modeling (BIM).
+            </p>
+
+            <p>
+                My academic journey and continuous technical
+                exploration are driven by a desire to understand
+                how engineering principles transform architectural
+                concepts into safe, efficient, and sustainable
+                structures.
+            </p>
+
+            <p>
+                I am actively developing my technical expertise
+                in structural modelling, analysis, and design,
+                with practical exposure to reinforced concrete
+                structures, structural steel systems, foundation
+                engineering, and multidisciplinary BIM workflows.
+            </p>
+
+            <div class="about-highlight">
+                "Every remarkable structure begins with
+                an idea, but stands through engineering."
+            </div>
+
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+
+<section class="skills-section" id="skills">
+<div class="container">
+
+    <div class="section-tag">Technical Capabilities</div>
+
+    <h2 class="section-heading">
+        Technical Skills &<br>Software Expertise.
+    </h2>
+
+    <p class="section-intro">
+        Combining fundamental engineering knowledge with
+        modern structural analysis, design, drafting and
+        BIM technologies.
+    </p>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-index">01</div>
+            <h3>Structural Analysis & Design</h3>
+            <ul>
+                <li>Multi-storey building analysis</li>
+                <li>RCC structural design</li>
+                <li>Structural steel design</li>
+                <li>Wind and seismic loading</li>
+                <li>Load combinations</li>
+                <li>Foundation engineering</li>
+                <li>Indian Standard design codes</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-index">02</div>
+            <h3>Structural Software</h3>
+            <ul>
+                <li>ETABS</li>
+                <li>CSI SAFE</li>
+                <li>STAAD.Pro</li>
+                <li>SAP2000</li>
+                <li>RCDC</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-index">03</div>
+            <h3>BIM & Structural Modelling</h3>
+            <ul>
+                <li>Revit Architecture & Structure</li>
+                <li>Tekla Structures</li>
+                <li>Structural BIM modelling</li>
+                <li>Reinforcement detailing</li>
+                <li>BIM coordination</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-index">04</div>
+            <h3>Drafting & Documentation</h3>
+            <ul>
+                <li>AutoCAD 2D drafting</li>
+                <li>Structural drawings</li>
+                <li>Plans and sections</li>
+                <li>Microsoft Excel</li>
+                <li>Engineering calculations</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-index">05</div>
+            <h3>Engineering Knowledge</h3>
+            <ul>
+                <li>Structural behaviour</li>
+                <li>Load transfer mechanisms</li>
+                <li>Earthquake-resistant design</li>
+                <li>Wind-resistant design</li>
+                <li>RCC and steel systems</li>
+            </ul>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-index">06</div>
+            <h3>Professional Development</h3>
+            <ul>
+                <li>Advanced structural systems</li>
+                <li>High-rise building concepts</li>
+                <li>Technical research</li>
+                <li>Engineering problem-solving</li>
+                <li>Continuous learning</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container">
+
+    <div class="section-tag">Practical Exposure</div>
+
+    <h2 class="section-heading">
+        Professional Experience.
+    </h2>
+
+    <p class="section-intro">
+        Connecting engineering fundamentals with
+        real-world construction practices.
+    </p>
+
+    <div class="experience-card">
+
+        <div class="experience-duration">
+            <strong>06</strong>
+            <span>MONTHS OF<br>INTERNSHIP</span>
+        </div>
+
+        <div class="experience-content">
+
+            <div class="project-type">
+                CIVIL ENGINEERING INTERNSHIP
+            </div>
+
+            <h3>Construction of G+4 Storey College Building</h3>
+
+            <p>
+                Completed a six-month internship associated
+                with a multi-storey institutional building
+                project during my Diploma in Civil Engineering.
+                Gained practical exposure to site operations,
+                construction execution and quantity estimation.
+            </p>
+
+            <ul class="experience-list">
+                <li>Observed site supervision and building execution activities.</li>
+                <li>Participated in construction measurements and quantity estimation.</li>
+                <li>Developed an understanding of architectural and structural drawings.</li>
+                <li>Observed RCC reinforcement, formwork and concrete operations.</li>
+                <li>Learned about site coordination and construction quality practices.</li>
+            </ul>
+
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="gallery-section" id="projects">
+<div class="container">
+
+    <div class="section-tag">Engineering Portfolio</div>
+
+    <h2 class="section-heading">Selected Projects.</h2>
+
+    <p class="section-intro">
+        A collection of engineering projects, structural
+        modelling exercises and practical design explorations.
+        Project details and images can be added here.
+    </p>
+
+    <div class="gallery-grid">
+
+        <!-- PROJECT 01 -->
+        <div class="gallery-card">
+            <div class="gallery-image">
+                <span>01</span>
+            </div>
+            <div class="gallery-content">
+                <small>STRUCTURAL ANALYSIS</small>
+                <h3>G+3 Residential Building</h3>
+                <p>
+                    Add your ETABS model, structural analysis,
+                    loading details and design outcomes here.
+                </p>
+                <a href="#" class="gallery-link">VIEW PROJECT ↗</a>
+            </div>
+        </div>
+
+        <!-- PROJECT 02 -->
+        <div class="gallery-card">
+            <div class="gallery-image">
+                <span>02</span>
+            </div>
+            <div class="gallery-content">
+                <small>FOUNDATION DESIGN</small>
+                <h3>Isolated Footing Design</h3>
+                <p>
+                    Add your footing calculations, SAFE model
+                    and foundation design documentation here.
+                </p>
+                <a href="#" class="gallery-link">VIEW PROJECT ↗</a>
+            </div>
+        </div>
+
+        <!-- PROJECT 03 -->
+        <div class="gallery-card">
+            <div class="gallery-image">
+                <span>03</span>
+            </div>
+            <div class="gallery-content">
+                <small>BIM & MODELLING</small>
+                <h3>Structural BIM Project</h3>
+                <p>
+                    Add your Revit structural model,
+                    drawings and BIM workflow here.
+                </p>
+                <a href="#" class="gallery-link">VIEW PROJECT ↗</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+
+<section class="certificates" id="certificates">
+<div class="container">
+
+    <div class="section-tag">Learning & Recognition</div>
+
+    <h2 class="section-heading">Certificates &<br>Achievements.</h2>
+
+    <p class="section-intro">
+        Professional development, technical programmes,
+        workshops and certifications.
+    </p>
+
+    <div class="gallery-grid">
+
+        <!-- CERTIFICATE 01 -->
+        <div class="gallery-card">
+            <div class="gallery-image">
+                <span>C01</span>
+            </div>
+            <div class="gallery-content">
+                <small>CERTIFICATION</small>
+                <h3>Certificate Title One</h3>
+                <p>Add issuing institution, completion date and certificate description.</p>
+                <a href="#" class="gallery-link">VIEW CERTIFICATE ↗</a>
+            </div>
+        </div>
+
+        <!-- CERTIFICATE 02 -->
+        <div class="gallery-card">
+            <div class="gallery-image">
+                <span>C02</span>
+            </div>
+            <div class="gallery-content">
+                <small>WORKSHOP / TRAINING</small>
+                <h3>Certificate Title Two</h3>
+                <p>Add issuing institution, completion date and certificate description.</p>
+                <a href="#" class="gallery-link">VIEW CERTIFICATE ↗</a>
+            </div>
+        </div>
+
+        <!-- CERTIFICATE 03 -->
+        <div class="gallery-card">
+            <div class="gallery-image">
+                <span>C03</span>
+            </div>
+            <div class="gallery-content">
+                <small>ACHIEVEMENT</small>
+                <h3>Certificate Title Three</h3>
+                <p>Add issuing institution, completion date and certificate description.</p>
+                <a href="#" class="gallery-link">VIEW CERTIFICATE ↗</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+<div class="container">
+
+    <div class="section-tag">Let's Connect</div>
+
+    <div class="contact-layout">
+
+        <div>
+            <h2 class="section-heading">
+                Let's Build<br>Something Meaningful.
+            </h2>
+
+            <p class="section-intro">
+                Open to learning opportunities, structural
+                engineering internships, professional
+                collaborations and meaningful conversations.
+            </p>
+
+            <div class="contact-info">
+                <small>LOCATION</small>
+                <p>Hyderabad, Telangana, India</p>
+            </div>
+
+            <div class="contact-info">
+                <small>EMAIL</small>
+                <p>your-email@example.com</p>
+            </div>
+
+        </div>
+
+        <div class="contact-panel">
+            <h3>Connect With Me.</h3>
+            <p>
+                Explore my professional journey and connect
+                with me through my platforms.
+            </p>
+
+            <a href="https://www.linkedin.com/" target="_blank"
+               class="btn btn-primary">LINKEDIN ↗</a>
+
+            <br><br>
+
+            <a href="https://github.com/" target="_blank"
+               class="btn btn-outline" style="color:white;border-color:white">
+               GITHUB ↗
+            </a>
+
+        </div>
+
+    </div>
+</div>
+</section>
+
+<footer>
+    © 2026 ALLURAIAH · STRUCTURAL ENGINEERING PORTFOLIO
+    <br><br>
+    DESIGNED WITH <span>ENGINEERING PASSION.</span>
+</footer>
+
+</body>
+</html>
